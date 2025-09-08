@@ -1,0 +1,30 @@
+{
+  "name": "node-js-learning",
+  "version": "1.0.0",
+  "description": "JavaScript 和 Node.js 学习项目，包含基础语法示例和文件操作演示",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "file-demo": "node src/file-operations.mjs",
+    "arrays": "node src/examples/arrays.js",
+    "objects": "node src/examples/objects.js",
+    "functions": "node src/examples/functions.js",
+    "classes": "node src/examples/classes.js",
+    "dom": "open src/examples/dom.html"
+  },
+  "keywords": [
+    "javascript",
+    "nodejs",
+    "learning",
+    "examples",
+    "tutorial"
+  ],
+  "author": "Y1L1N10",
+  "license": "MIT",
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  }
+}

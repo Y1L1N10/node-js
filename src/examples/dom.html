@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM 操作演示</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        background-color: #f5f5f5;
+      }
+
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+
+      .box {
+        width: 100px;
+        height: 100px;
+        background-color: #4caf50;
+        margin: 10px;
+        display: inline-block;
+        text-align: center;
+        line-height: 100px;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: transform 0.2s;
+        user-select: none; /* 禁止文字选中 */
+        -webkit-user-select: none;
+      }
+
+      .highlight {
+        background-color: #ff9800 !important;
+        border: 3px solid #f57c00 !important;
+      }
+
+      #container {
+        border: 2px dashed #ccc;
+        padding: 20px;
+        margin: 20px 0;
+        min-height: 100px;
+      }
+
+      .btn {
+        background-color: #2196f3;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        margin: 5px;
+        cursor: pointer;
+        border-radius: 4px;
+      }
+
+      .btn:hover {
+        background-color: #1976d2;
+      }
+
+      .form-group {
+        margin: 15px 0;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+      }
+
+      input[type="text"] {
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        width: 200px;
+      }
+
+      .demo-section {
+        background-color: white;
+        padding: 20px;
+        margin: 20px 0;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .console-output {
+        background-color: #1e1e1e;
+        color: #00ff00;
+        padding: 15px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 14px;
+        max-height: 200px;
+        overflow-y: auto;
+        white-space: pre-wrap;
+      }
+      
+      /* 抖动动画 */
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+        20%, 40%, 60%, 80% { transform: translateX(5px); }
+      }
+      
+      /* 脉冲动画 */
+      @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+      }
+      
+      .pulse {
+        animation: pulse 1s infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="main-title">DOM 操作演示</h1>
+
+    <div class="demo-section">
+      <h2>元素获取和样式修改</h2>
+      <div id="boxes-container">
+        <!-- 添加文字不可选中属性 -->
+
+        <div class="box">盒子 1</div>
+        <div class="box">盒子 2</div>
+        <div class="box">盒子 3</div>
+      </div>
+      <p>点击盒子可以看到交互效果！</p>
+    </div>
+
+    <div class="demo-section">
+      <h2>内容修改</h2>
+      <div id="content">
+        <p>这是原始内容区域</p>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>动态元素创建</h2>
+      <div id="container">
+        <p>容器区域 - 新元素将在这里添加</p>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>事件处理</h2>
+      <button id="test-button" class="btn">改变背景颜色</button>
+      <button id="delete-btn" class="btn">删除最后一个盒子</button>
+      <button id="remove-attr-btn" class="btn">移除链接属性</button>
+    </div>
+
+    <div class="demo-section">
+      <h2>属性操作</h2>
+      <p>
+        <a href="https://www.example.com" id="test-link">示例链接</a>
+      </p>
+    </div>
+
+    <div class="demo-section">
+      <h2>表单操作</h2>
+      <div class="form-group">
+        <label for="name-input">输入你的名字:</label>
+        <input type="text" id="name-input" placeholder="请输入名字" />
+      </div>
+      <div class="form-group">
+        <button id="submit-btn" class="btn">提交</button>
+      </div>
+      <div class="form-group">
+        <strong>实时显示:</strong> <span id="name-display">请输入你的名字</span>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <h2>控制台输出</h2>
+      <div class="console-output" id="console-output">
+        打开浏览器控制台查看详细的 DOM 操作日志...
+      </div>
+    </div>
+
+    <!-- 引入 DOM 操作脚本 -->
+    <script src="../examples/dom.js"></script>
+
+    <script>
+      // 在页面上显示控制台输出
+      const originalLog = console.log;
+      const consoleOutput = document.getElementById("console-output");
+
+      console.log = function (...args) {
+        originalLog.apply(console, args);
+        const message = args
+          .map((arg) =>
+            typeof arg === "object" ? JSON.stringify(arg, null, 2) : String(arg)
+          )
+          .join(" ");
+        consoleOutput.textContent += message + "\n";
+        consoleOutput.scrollTop = consoleOutput.scrollHeight;
+      };
+
+      console.log("DOM 操作演示页面已加载");
+    </script>
+  </body>
+</html>
